@@ -30,6 +30,8 @@ Implicit invocation is enabled. Codex can select the skill after substantial wor
 
 ## What makes a good suggestion?
 
+Ask “chọn một việc đáng làm nhất” for one recommendation with its rationale, or “thêm hai ý tưởng UX khác cho gallery” for fresh alternatives within a named scope. When the conversation changes projects, name the project you want to revisit. The skill uses the history available in that conversation.
+
 - Connect it to a specific result from the completed task.
 - Propose one bounded improvement with a clear benefit and completion check.
 - Avoid duplicate, already completed, speculative, or generic maintenance tasks.

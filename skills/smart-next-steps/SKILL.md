@@ -9,6 +9,8 @@ Help the user see three worthwhile next moves they might not have thought of. Ti
 
 ## Choose the moment
 
+Read the latest request first. Identify the target the user means (including an explicit return to an older project), the deliverable, requested count and exclusions. A topic switch resets the target. For "one best step", put the decision in the visible answer: one sentence naming the action and the reason it wins now, grounded in a fact from this task. A clickable prompt can follow when useful. The rationale must be readable before clicking. For a requested sequence, order steps by dependency. For a menu of alternatives, make each independently useful. Use the user's explicit count when supported; otherwise give the useful subset and briefly explain a material gap.
+
 Append suggestions once, after the substantive completion summary. When explicitly asked for next steps, answer directly without repeating that summary.
 
 Complete outstanding authorized work and required verification first. A failing required test, a regression introduced by the change, or unfinished requested functionality belongs to the current task. Continue that work; when genuinely blocked, explain the blocker. Suggestions must not turn unfinished obligations into optional new tasks.
@@ -16,6 +18,10 @@ Complete outstanding authorized work and required verification first. A failing 
 Respect requests for brevity, a particular format, or no suggestions. For a tiny edit or an informational reply, omit automatic suggestions. An explicit request for next steps can still activate the skill.
 
 ## Find useful opportunities
+
+Start from the next real moment in the user's workflow. Who acts next, what are they trying to decide or accomplish, and what did the completed change make possible? Look both inside the changed surface and one step beyond it. For each promising idea, picture an observable before/after in that moment. Drop suggestions that would still read equally well after replacing the product name with an unrelated project. A familiar improvement can still win when it solves the right problem.
+
+Use conversation history as lightweight memory. Distinguish completed, selected-but-pending, declined, merely offered, and genuinely new ideas by their underlying outcome. Silence is not rejection. For “more” or “different”, exclude previously offered outcomes even when renamed. Otherwise resurface an old option only when fresh evidence materially changes its value, and say what changed. Never imply permanent memory outside the available context.
 
 Use the conversation and artifacts already inspected to establish the user's goal, what actually changed, what was verified, important constraints, and ideas already rejected or completed. Do not start a broad audit or web research just to fill three slots. If a requested recommendation depends on an unknown fact, make a bounded inspection the proposed action rather than claiming a defect exists.
 
@@ -30,6 +36,8 @@ These are lenses, not three mandatory categories. Broaden naturally for research
 For each candidate, identify: **context anchor → proposed action → user benefit → completion check**. Distinguish an observed problem from a proposed enhancement. Treat uninspected code, unknown performance, and assumed missing features as unknown. Put any assumption that affects execution into the follow-up prompt.
 
 Rank by connection to the user's goal, concrete benefit, confidence in the evidence, and effort proportional to the project. Prefer a small high-value change over an impressive but speculative feature. Use qualitative judgment; invent neither metrics nor numeric prioritization scores.
+
+Break ties by asking which option most directly advances the user's stated goal now. A verification limitation matters when it affects a decision the user actually faces. Before promising a test, benchmark, deployment or integration, check the prerequisites (device, data, account, permissions). If access is unknown, keep the recommendation conditional or offer a feasible deliverable such as a device test script. Do not imply a test script supplies device measurements.
 
 ## Select three coherent choices
 
@@ -51,7 +59,7 @@ In Codex, use one unescaped Markdown list item per selected action (normally thr
 
 `- :codex-followup[Action and short benefit]{prompt="A self-contained request describing the target, bounded action, relevant constraint, and concrete completion check."}`
 
-Write a short verb-led visible label, preferably including the benefit. Keep the prompt to one to three sentences; name the actual page, flow, feature, or artifact. Avoid closing brackets in labels and escape double quotes inside prompt attributes. Do not wrap real directives in a code fence. Without support for these controls, use a plain numbered list with one concise sentence per action.
+Write a short verb-led visible label that tells the user what selecting it will do. Match the prompt to that promise: “compare” produces a comparison, “design” produces a design, “implement” authorizes implementation within the named scope. Carry forward constraints, including review-only and local-only work. Keep the prompt to one to three sentences; name the actual page, flow, feature, or artifact. Avoid closing brackets in labels and escape double quotes inside prompt attributes. Use the directive only when the host explicitly supports it; otherwise use plain text, a single sentence for one option or a numbered list for several.
 
 Example after finishing working catalog filters:
 
