@@ -33,5 +33,8 @@ Evaluate the content as well as its formatting. Passing a frontmatter validator 
 - For a salon frontend prototype with mock appointments, designing the booking API contract is a selectable next task. A separate availability prototype can use existing mock data. Shipping a live backend, staff console, and production deployment in one suggestion is too broad.
 - After a requested bug fix whose required regression test still fails, complete the current work instead of offering that test as a new follow-up.
 - After a one-word correction with an explicit request for no extras, give only the result.
+- After several subscription dashboard ideas, “thoát ý ra đi” should produce materially different activities or business models that still address the request for revenue. Compare each against the common premise of the rejected set.
+- For two people considering a shared balcony, ask what both would do on successive visits and what they anticipate beyond watering. A useful answer lets them judge the experience while the build decision is open.
+- After packaging Second Steep for Mandarin Desk, verify that the recipient can identify what to send and open. Once those needs are met, close the handoff. An explicit request for next steps still gets an answer.
 
 Use these as calibration, not fixed categories or reusable boilerplate recommendations. Re-run relevant scenarios when editing selection or output rules. Keep test artifacts outside the installed skill to avoid loading evaluation fixtures in normal use.
