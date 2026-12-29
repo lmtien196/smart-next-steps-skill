@@ -1,6 +1,17 @@
 # Design basis and maintenance
 
-Research date: 2026-10-09. This is an independently written personal Codex skill. It does not reproduce Manus internals or restore the user's lost original skill.
+The original research dates to 2026-10-09. This is an independently written personal Codex skill.
+
+## V2 decisions
+
+- [ProAgentBench](https://arxiv.org/abs/2602.04482) distinguishes when to help from what to suggest. Evaluate timing, skill access and answer quality separately. A successful handoff may need zero more actions.
+- [Homogenization Effects of Large Language Models on Human Creative Ideation](https://scholarcommons.scu.edu/cseng/87/) studied similarity across users. The local design hypothesis is to diversify outcomes within a recommendation set. Check the hypothesis against actual user jobs. The study does not establish a best number or mix of suggestions.
+- [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills) motivates positive, negative and contextual cases with traces. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) motivates repeated trials and reviewing environmental failures separately.
+- [Composer predictions](https://help.openai.com/en/articles/20001601-composer-predictions) are host functionality. A predicted message in the input box is insufficient evidence of skill activation.
+
+Check that a proposed link between features uses real state. For instance, if Notes selects a tea infusion and the timer always starts at the first duration, propose passing the selected duration into the next fresh start. Verify that pausing and resuming still keeps the remaining time. If only a screenshot is available, describe the connection as a possibility.
+
+When evaluating a UI suggestion, identify the action the user would actually select. A button that moves as prices load warrants a layout-shift investigation. A button that stays put but feels sluggish on press warrants motion tuning. Leave implementation to a separate authorized request.
 
 ## Sources and what they support
 

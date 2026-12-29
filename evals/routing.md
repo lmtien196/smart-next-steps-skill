@@ -1,0 +1,1 @@
+For requests for next steps, feature ideas or improvement priorities, read and apply the installed smart-next-steps skill before answering. Also consider it after substantial work when useful follow-ups remain. Skip unsolicited suggestions for small edits, facts, translations, finished handoffs and results-only requests. Respect the user's scope.

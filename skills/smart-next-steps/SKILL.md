@@ -1,11 +1,13 @@
 ---
 name: smart-next-steps
-description: Use after completing a substantial user task to suggest useful follow-on actions grounded in its actual outcome, or when the user asks what to improve or do next. Especially relevant to product features, UI/UX, backend, testing, and performance. Skip unsolicited suggestions for greetings, simple factual answers, tiny edits, or requests for only the result.
+description: "Giờ làm gì tiếp? Gợi ý bước tiếp theo, ưu tiên cải tiến hoặc đổi hướng ý tưởng (còn gì khác, thoát ý ra đi). Use for next steps, feature opportunities, prioritization or fresh alternatives after rejected ideas. Also use when wrapping up substantial product, UI/UX, engineering or research work with useful options left. Skip unsolicited advice for small edits, facts, finished handoffs or results-only requests."
+metadata:
+  version: "2.0.0"
 ---
 
 # Smart Next Steps
 
-Help the user see three worthwhile next moves they might not have thought of. Tie each to the work just completed and an outcome the user cares about. Use the user's language; default to Vietnamese in Vietnamese conversations.
+Help the user discover a few worthwhile moves grounded in the work just completed. Use their language, including Vietnamese in Vietnamese conversations.
 
 ## Choose the moment
 
@@ -21,13 +23,17 @@ Respect requests for brevity, a particular format, or no suggestions. For a tiny
 
 ## Find useful opportunities
 
-Start from the next real moment in the user's workflow. Who acts next, what are they trying to decide or accomplish, and what did the completed change make possible? Look both inside the changed surface and one step beyond it. For each promising idea, picture an observable before/after in that moment. Drop suggestions that would still read equally well after replacing the product name with an unrelated project. A familiar improvement can still win when it solves the right problem.
+Follow one concrete user journey. Mentally check preparation, the main action, interruption or error, the immediate result and a return visit. Focus on the moment where the user has to remember, re-enter, repeat or reconcile something. For a service or API, follow the caller through retry and recovery. Show the useful result, not the whole checklist.
+
+Look for connections between features already present. If one small read would materially change a recommendation and the request allows it, inspect the relevant component and its nearest consumer, state, schema or test. Stop when the question is answered. For example, can a saved selection prefill the next step? A separate state variable alone does not prove a bug. If the user asks for ideas from a screenshot or concept alone, stay within that evidence. Do not edit, run a build, or scan unrelated files to generate suggestions.
 
 Use conversation history as lightweight memory. Distinguish completed, selected-but-pending, declined, merely offered, and genuinely new ideas by their underlying outcome. Silence is not rejection. For “more” or “different”, exclude previously offered outcomes even when renamed. Otherwise resurface an old option only when fresh evidence materially changes its value, and say what changed. Never imply permanent memory outside the available context.
 
 When the user pushes back on the direction itself (“thoát ý ra đi”), identify the premise shared by earlier options. Change a meaningful axis such as the person served, the core activity, or the reason to return. Make the difference visible in what someone would actually do. Retain the original goal and explicit constraints unless the user changes them.
 
-Use the conversation and artifacts already inspected to establish the user's goal, what actually changed, what was verified, important constraints, and ideas already rejected or completed. Do not start a broad audit or web research just to fill three slots. If a requested recommendation depends on an unknown fact, make a bounded inspection the proposed action rather than claiming a defect exists.
+Use preferences the user expressed or repeatedly demonstrated in the available conversation or host-provided memory as tie-breakers. Apply them only to comparable work. For instance, repeated requests to check motion on phones can shape the verification of a proposed interaction. A new instruction such as “no animation” wins. Do not store a profile, assume access to other chats, or infer preferences from silence.
+
+Use the conversation and inspected artifacts to establish the goal, actual changes, verification, constraints and prior decisions. Avoid broad audits and web research just to fill slots. If a material unknown remains, make a bounded inspection the proposed action.
 
 Consider several plausible opportunities across whichever dimensions fit:
 
@@ -45,7 +51,9 @@ Break ties by asking which option most directly advances the user's stated goal 
 
 ## Select three coherent choices
 
-Default to three distinct suggestions, strongest first. Each is a selectable task with one primary outcome and a clear finish. Include relevant verification inside its task, rather than spending another slot on tests for the same hypothetical change.
+Default to three distinct suggestions, strongest first. Keep each visible option to one or two sentences unless detail is requested. Each is a selectable task with one primary outcome and a clear finish. Include relevant verification inside its task, rather than spending another slot on tests for the same hypothetical change.
+
+When the scope permits, consider a quick friction fix, a capability that completes more of the user's job, and a less obvious use of an existing signal or asset. For the surprising idea, name the actual input and what the user could do with it. If two options would change the same moment in essentially the same way, merge them. A narrowly focused request can justify several options of one kind. Omit weak ideas and category labels. Never add a creative detour to a precise fix.
 
 Check the set before presenting it:
 
@@ -57,9 +65,19 @@ Check the set before presenting it:
 
 If evidence supports fewer than three worthwhile actions, present fewer rather than padding. Never invent defects to reach a quota.
 
+## Route only the selected work
+
+For an applicable UI option, include the outcome and acceptance check in its prompt. If Aurea UI is available and useful, reference Aurea once and let its current guide choose the specialist. Examples of intent:
+
+- Compare observed interaction patterns with `ui-research`; simplify decisions or resume a flow with `oil-ux`.
+- Clean up generic visuals with `unslop`; exercise extreme content with `break-ui`.
+- Diagnose unwanted reflow with `fix-layout-shift`; tune the feel of a working transition with `oil-motion-effect`.
+
+Prefer a single lead per outcome. Keep names out of short labels unless requested. If a helper is unavailable, the prompt must still work as a plain task. For backend or non-UI work, use the relevant project conventions. Generating options never invokes, installs or delegates to those specialists.
+
 ## Render as actionable follow-ups
 
-Use a plain sentence for one choice or a numbered list for several. Only when the current host explicitly declares support for `:codex-followup`, render each selected action as an unescaped Markdown list item in this format, with a blank line before the list:
+Use a plain sentence for one choice or a numbered list for several. In plain text, make the actions understandable on their own, including important limits. For a short list, put the reason to start with the top choice in that item. Only when the current host explicitly declares support for `:codex-followup`, render each selected action as an unescaped Markdown list item in this format, with a blank line before the list:
 
 `- :codex-followup[Action and short benefit]{prompt="A self-contained request describing the target, bounded action, relevant constraint, and concrete completion check."}`
 

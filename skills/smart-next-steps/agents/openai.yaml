@@ -1,6 +1,6 @@
 interface:
   display_name: "Smart Next Steps"
-  short_description: "Three useful follow-ups grounded in the task just done"
-  default_prompt: "Dùng $smart-next-steps để đề xuất 3 việc tiếp theo hữu ích, cụ thể và bám sát task vừa hoàn thành."
+  short_description: "Prioritize useful next steps and discover product ideas"
+  default_prompt: "Dùng $smart-next-steps để gợi ý 3 việc đáng làm tiếp dựa trên kết quả vừa có, ưu tiên việc hữu ích nhất và giải thích ngắn vì sao."
 policy:
   allow_implicit_invocation: true
