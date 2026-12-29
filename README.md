@@ -22,6 +22,27 @@ Bạn cũng có thể gửi yêu cầu này cho Codex trên máy mới.
 Hãy lấy repo https://github.com/lmtien196/smart-next-steps-skill và chạy install.ps1 bằng PowerShell 7 để cài Smart Next Steps cho mọi workspace. Kiểm tra skill, quy tắc toàn máy và hai cờ đọc skill sau khi cài.
 ```
 
+## Cập nhật và giữ chỉnh sửa cá nhân
+
+Trong thư mục repo, mở PowerShell 7 và chạy:
+
+```powershell
+.\update.ps1
+```
+
+Hoặc dùng `.\install.ps1 -Update`. Nếu bản clone cũ chưa có `update.ps1`, chạy `git pull --ff-only` một lần để lấy lệnh mới. Sau đó chính lệnh cập nhật sẽ tải bản mới nhất từ nhánh `main` vào thư mục tạm. Mở chat mới sau khi cập nhật.
+
+| Kết quả | Ý nghĩa |
+| --- | --- |
+| `current` | Bản đang dùng đã khớp với bản mới nhất. |
+| `updated` | Bản cũ khớp trọn vẹn với một bản phát hành trước. Lệnh đã nâng cấp và in đường dẫn bản sao lưu. |
+| `preserved` | Phát hiện chỉnh sửa, bản chưa xác định hoặc nhiều bản cài. Giữ nguyên để bạn đối chiếu và gộp thủ công. |
+| `installed` | Skill bị thiếu, lệnh đã thêm lại thư mục skill. Để thiết lập quy tắc toàn máy trên máy mới, chạy `install.ps1`. |
+
+Lệnh kiểm tra cả `$CODEX_HOME/skills` và `~/.agents/skills`. Mỗi lần so sánh bao gồm file ẩn, tài liệu, metadata và các thư mục trống. Nếu bạn thêm, sửa hoặc xóa file, toàn bộ bản cá nhân được giữ lại. Bản Markdown và YAML có kiểu xuống dòng Windows chuẩn cũng được nhận diện. Quy tắc trong `AGENTS.md`, các cờ trong `config.toml` và bản clone bạn đang làm việc được giữ nguyên.
+
+Nếu lần chạy bị ngắt khi đang thay thư mục, chạy lại lệnh. Khi có cả hai bản ở vị trí chuyển tiếp, kiểm tra hai đường dẫn được báo trước khi chọn bản muốn giữ. Bản sao lưu sau mỗi lần nâng cấp nằm cạnh thư mục `skills`, có tên `smart-next-steps.before-update-*`.
+
 ## What the installer changes
 
 Use the PowerShell 7 command above in a new folder, or run `./install.ps1` from a checkout. The installer uses Git for the initial clone and the Codex CLI for feature detection. It also looks for the Windows Codex app when the CLI is absent from PATH.

@@ -1,7 +1,12 @@
 #Requires -Version 7.0
 # Install the checked-out skill and its per-user Codex routing rule.
 [CmdletBinding()]
-param()
+param([switch]$Update)
+
+if ($Update) {
+    & (Join-Path $PSScriptRoot 'update.ps1')
+    return
+}
 
 $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false, $true)

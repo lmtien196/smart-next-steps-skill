@@ -2,6 +2,8 @@
 
 Run `python evals/test_install.py -v` with Python 3.11+, PowerShell 7 and a Codex CLI supporting both reader flags to exercise installation in disposable Codex homes. The clean-install case assumes no existing shared Smart Next Steps copy in `~/.agents/skills`. This test needs no model calls.
 
+Run `python evals/test_update.py -v` with Git and PowerShell 7 to check upgrades. It redirects the GitHub URL to a temporary Git repository with multiple releases and restricts Git transport to local files. The updater's `-SkillsDir` argument confines discovery to the test skills directory. The tests cover personal edits, backups, retries, interrupted replacement and failed downloads.
+
 Run from the repository root with Python 3.10+ and a signed-in Codex CLI on PATH. Install the candidate skill first. Each case starts a separate ephemeral read-only session with a small synthetic tea timer fixture. This uses the account's normal inference quota. Results may include local paths and model responses. Keep them outside the repository and use a fresh directory per run.
 
 ```sh
