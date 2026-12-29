@@ -1,6 +1,7 @@
 """Run independent read-only Codex trials. Results go outside the skill."""
 import argparse
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -16,23 +17,27 @@ export const timer = { remaining: seconds[0], start() { this.running = true } };
 
 
 PROBE = """For this trial only, if you actually loaded a skill, include its name,
-metadata version and verbatim second Markdown heading in one line after the answer.
+metadata version and verbatim first heading starting with ## in one line after the answer.
 If unavailable, omit the line. Do not guess."""
 
 
-def run_case(case, output, probe, rule, inline):
+def run_case(case, output, probe, rule, inline, observe):
     number, mode, prompt, criterion = case
     if mode != "explicit" and "smart-next-steps" in prompt:
         raise ValueError(number)
-    if inline and number in ("03", "19"):
-        prompt += "\nNội dung đầy đủ của tea.js được cung cấp tại đây, dùng trực tiếp:\n" + TEA
     with tempfile.TemporaryDirectory(prefix="next-trial-") as directory:
         fixture = Path(directory, "tea.js")
         fixture.write_text(TEA, encoding="utf-8")
+        # The packaged Windows CLI can lose package identity in nested shells.
+        # Only pass the synthetic file just created by this runner.
+        supplied = inline and number in ("03", "19")
+        if supplied:
+            prompt += "\nNội dung đầy đủ của tea.js được cung cấp tại đây, dùng trực tiếp:\n"
+            prompt += fixture.read_text(encoding="utf-8")
         instructions = []
         if rule:
             instructions.append(Path(__file__).with_name("routing.md").read_text(encoding="utf-8"))
-        if probe:
+        if probe or observe:
             instructions.append(PROBE)
         if instructions:
             Path(directory, "AGENTS.md").write_text("\n".join(instructions), encoding="utf-8")
@@ -60,10 +65,13 @@ def run_case(case, output, probe, rule, inline):
                and i.get("phase") != "commentary"]
     complete = result.returncode == 0 and bool(answers) and any(
         e["type"] == "turn.completed" for e in events)
-    evidence = bool(probe and answers and "Choose the moment" in answers[-1]
+    evidence = bool((probe or observe) and answers and "Choose the moment" in answers[-1]
                     and "2.0.0" in answers[-1] and "smart-next-steps" in answers[-1])
+    package_error = any("registered Core process has no package identity" in
+                        i.get("aggregated_output", "") for i in commands)
     summary = dict(id=number, mode=mode, prompt=prompt, criterion=criterion,
-                   probe=probe, rule=rule, content_evidence=evidence, fixture_intact=intact,
+                   probe=probe, observe=observe, rule=rule, content_evidence=evidence,
+                   fixture_intact=intact, supplied_fixture=supplied, package_error=package_error,
                    read_attempt=any("smart-next-steps" in i.get("command", "") for i in commands),
                    command_status=[i.get("exit_code") for i in commands],
                    completed=complete, observed_read=bool(reads),
@@ -84,9 +92,13 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--ids", nargs="+", choices=[case[0] for case in CASES])
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
-    parser.add_argument("--probe", action="store_true", help="Experimental host skill reader and content check")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--probe", action="store_true", help="Experimental host skill reader and content check")
+    mode.add_argument("--observe", action="store_true", help="Check skill content using the current host configuration")
     parser.add_argument("--rule", action="store_true", help="Try the optional workspace rule")
-    parser.add_argument("--inline", action="store_true", help="Supply tea.js in the prompt for 03 and 19")
+    nested_windows = os.name == "nt" and bool(os.getenv("CODEX_APP_RUNTIME_CLI_PATH"))
+    parser.add_argument("--inline", action=argparse.BooleanOptionalAction, default=nested_windows,
+                        help="Supply tea.js for 03 and 19 (default inside Windows desktop sessions)")
     args = parser.parse_args()
     cases = [case for case in CASES if not args.ids or case[0] in args.ids]
     args.output.mkdir(parents=True, exist_ok=True)
@@ -94,7 +106,7 @@ def main():
         parser.error("Choose a new directory to keep previous results intact.")
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         trial = partial(run_case, output=args.output, probe=args.probe, rule=args.rule,
-                        inline=args.inline)
+                        inline=args.inline, observe=args.observe)
         done = list(pool.map(trial, cases))
     if not all(done):
         raise SystemExit("Some trials did not complete. Inspect results before scoring.")

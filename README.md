@@ -6,15 +6,32 @@ For example, a language app already lets learners hear a sample and record a sen
 
 The skill considers interruptions, recovery and return visits. When appropriate it can read the nearest relevant code or test to check an idea. It uses preferences available in context, writes no personal profile, and can include Aurea UI in a proposed design task. The user decides whether to carry out a suggestion.
 
-## Install in Codex
+## Cài trên máy Windows mới
 
-Ask Codex:
+Mở **PowerShell 7** ở thư mục muốn lưu repo. Máy cần có Git và Codex. Chạy một lần để cài skill cho tài khoản hiện tại, áp dụng quy tắc tự chọn trên mọi workspace và bật bộ đọc skill nếu phiên bản Codex hỗ trợ.
 
-```text
-Use skill-installer to install https://github.com/lmtien196/smart-next-steps-skill/tree/main/skills/smart-next-steps
+```powershell
+git clone --depth 1 https://github.com/lmtien196/smart-next-steps-skill.git && .\smart-next-steps-skill\install.ps1
 ```
 
-The skill will be available on your next turn. If it is already installed, ask Codex to update the existing skill from this repository.
+Nếu đã clone repo, chạy `./install.ps1` trong thư mục repo. Mở chat Codex mới và hỏi thử “Mình vừa làm xong bộ lọc sản phẩm. Giờ nên làm gì tiếp?”.
+
+Bạn cũng có thể gửi yêu cầu này cho Codex trên máy mới.
+
+```text
+Hãy lấy repo https://github.com/lmtien196/smart-next-steps-skill và chạy install.ps1 bằng PowerShell 7 để cài Smart Next Steps cho mọi workspace. Kiểm tra skill, quy tắc toàn máy và hai cờ đọc skill sau khi cài.
+```
+
+## What the installer changes
+
+Use the PowerShell 7 command above in a new folder, or run `./install.ps1` from a checkout. The installer uses Git for the initial clone and the Codex CLI for feature detection. It also looks for the Windows Codex app when the CLI is absent from PATH.
+
+- Installs the skill in `$CODEX_HOME/skills/smart-next-steps` (default `~/.codex/skills/smart-next-steps`). It keeps an existing copy there or in `~/.agents/skills`, including local edits. Resolve duplicate installations before rerunning.
+- Appends the [routing rule](evals/routing.md) once to the user's global `AGENTS.md`, using a nonempty global `AGENTS.override.md` when present. Existing project instructions still apply. An existing Smart Next Steps section is preserved.
+- Enables the experimental `host_skills_read` and `pathless_host_skills` flags via Codex when both are available. These reader settings affect all skills for this account. If either flag is unavailable, the installer warns and installs the skill and rule alone. The reader lets Codex load skills independently of nested PowerShell commands. The Windows sandbox settings stay in place.
+- Saves existing files before changing them, with a `.before-smart-next-*` suffix beside each original. For rollback, restore the relevant backup after checking any newer edits. For a fresh setup, remove only the installed skill, its routing block and the two new feature entries. Open a new chat after changes.
+
+For a skill-only installation, point Codex skill-installer at [the skill directory](https://github.com/lmtien196/smart-next-steps-skill/tree/main/skills/smart-next-steps). Use the repository installer for global routing and reader setup.
 
 ## Use
 
@@ -30,7 +47,7 @@ Use $smart-next-steps to suggest three valuable next actions based on the work w
 
 Implicit invocation is enabled. Codex can select the skill after substantial work, but skill selection and clickable follow-up rendering depend on the host. Explicit invocation is the most reliable way to request it.
 
-Try “Giờ làm gì tiếp để người học muốn quay lại vào ngày mai?” in a conversation about a completed lesson feature. If a project needs more predictable routing, the optional [workspace instruction](evals/routing.md) can be added to that project's AGENTS.md. The skill installer does not change workspace instructions.
+Try “Giờ làm gì tiếp để người học muốn quay lại vào ngày mai?” in a conversation about a completed lesson feature.
 
 ## What makes a good suggestion?
 
